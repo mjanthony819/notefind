@@ -1,0 +1,13 @@
+Photosynthesis is the process plants use to turn light energy into chemical energy. It takes place in the chloroplasts, which contain the green pigment chlorophyll. The overall reaction uses carbon dioxide and water and produces glucose and oxygen.
+
+The light-dependent reactions happen in the thylakoid membranes. Light energy splits water molecules, releasing oxygen and producing ATP and NADPH. These two molecules carry energy to the next stage.
+
+The Calvin cycle takes place in the stroma of the chloroplast. It uses the ATP and NADPH from the light reactions to fix carbon dioxide into sugar. The key enzyme is RuBisCO, which attaches carbon dioxide to a five-carbon molecule.
+
+Cellular respiration is the reverse trade-off: cells break down glucose to release usable energy as ATP. Glycolysis happens in the cytoplasm and splits one glucose into two pyruvate molecules. The Krebs cycle and the electron transport chain happen in the mitochondria.
+
+Mitosis is cell division that produces two identical daughter cells. Its stages are prophase, metaphase, anaphase and telophase. During metaphase the chromosomes line up along the middle of the cell.
+
+Meiosis produces four genetically different cells with half the chromosome number. It is how sex cells form. Crossing over during prophase I swaps pieces of DNA between paired chromosomes and increases variation.
+
+DNA replication is semi-conservative: each new molecule has one old strand and one new strand. The enzyme helicase unwinds the double helix and DNA polymerase builds the new strand.

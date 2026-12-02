@@ -1,0 +1,26 @@
+{
+  "model": "all-MiniLM-L6-v2 (pretrained, not trained by us)",
+  "gate": "LogisticRegression on 3 similarity features, trained on 12 articles",
+  "split_articles": {
+    "train": 12,
+    "val": 12,
+    "test": 24
+  },
+  "seed": 42,
+  "gate_threshold": 0.5000000000000001,
+  "test": {
+    "n_questions": 2880,
+    "answerable": 1440,
+    "paragraph_top1": 0.6882,
+    "paragraph_top3": 0.866,
+    "answer_in_best_sentence": 0.5701,
+    "gate_auc": 0.9935,
+    "gate_accuracy": 0.9642,
+    "gate_precision_answerable": 0.9799,
+    "gate_recall_answerable": 0.9479,
+    "gate_f1": 0.9636,
+    "baseline_gate_top1_score_only_auc": 0.9938
+  },
+  "val_best_f1": 0.975,
+  "note": "Metrics only on untouched test articles. Off-topic questions are an easy proxy for 'not in my notes'; real students ask harder near-miss questions."
+}

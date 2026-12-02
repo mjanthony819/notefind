@@ -1,0 +1,6 @@
+flask
+sentence-transformers
+torch
+scikit-learn
+pypdf
+numpy
