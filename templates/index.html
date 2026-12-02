@@ -1,14 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NoteFind - ask your own notes</title>
 <style>
-:root{--bg:#14161a;--panel:#1d2026;--ink:#e8eaed;--mut:#9aa0a8;--lime:#c6f24e;--amber:#f2a93b}
+:root{--bg:#14161a;--panel:#1d2026;--ink:#e8eaed;--mut:#9aa0a8;--lime:#c6f24e;--amber:#c6f24e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:28px 18px}h1{margin:0 0 4px}h1 span{color:var(--lime)}
 .sub{color:var(--mut);margin:0 0 20px}.card{background:var(--panel);border:1px solid #2a2e36;border-radius:12px;padding:16px;margin-bottom:16px}
 textarea,input[type=text]{width:100%;background:#101216;color:var(--ink);border:1px solid #2f343d;border-radius:8px;padding:10px;font:inherit}
 textarea{height:200px;resize:vertical}button{background:var(--lime);color:#14161a;border:0;border-radius:8px;padding:11px 18px;font-weight:700;cursor:pointer}
 button:disabled{opacity:.5}.mut{color:var(--mut);font-size:14px}.row{display:flex;gap:10px;margin-top:10px}
-.lab{font-weight:700;color:var(--lime)}.warn{color:var(--amber);font-weight:700}mark{background:#c6f24e33;color:var(--ink);padding:0 2px;border-radius:3px}
+.lab{font-weight:700;color:var(--lime)}.warn{color:var(--amber);font-weight:700;border-left:4px solid var(--amber);padding-left:8px}mark{background:#c6f24e33;color:var(--ink);padding:0 2px;border-radius:3px}
 .p{margin:10px 0;padding-top:10px;border-top:1px solid #2a2e36}
 </style></head><body><div class="wrap">
 <h1>Note<span>Find</span></h1><p class="sub">Paste your study notes, ask a question, and get the passage that answers it. If your notes probably don't cover it, it says so.</p>
@@ -25,7 +25,7 @@ const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 $('go').onclick=async()=>{$('go').disabled=true;$('out').textContent='Searching...';
 const r=await (await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({notes:$('notes').value,question:$('q').value})})).json();$('go').disabled=false;
 if(r.error){$('out').innerHTML='<span class="warn">'+esc(r.error)+'</span>';return}
-let h=r.abstained?'<div class="warn">Not sure this is in your notes ('+Math.round(r.answerable_prob*100)+'% likely). Closest passage shown anyway.</div>':'<div class="lab">Likely in your notes ('+Math.round(r.answerable_prob*100)+'%)</div>';
+let h=r.abstained?'<div class="warn">⚠ Not sure this is in your notes ('+Math.round(r.answerable_prob*100)+'% likely). Closest passage shown anyway.</div>':'<div class="lab">Likely in your notes ('+Math.round(r.answerable_prob*100)+'%)</div>';
 r.results.forEach((x,i)=>{const para=esc(x.paragraph),s=esc(x.best_sentence);h+='<div class="p"><span class="mut">#'+(i+1)+' similarity '+x.score+'</span><br>'+para.replace(s,'<mark>'+s+'</mark>')+'</div>'});
 $('out').innerHTML=h};
 </script></body></html>
